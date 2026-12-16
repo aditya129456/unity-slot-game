@@ -118,7 +118,7 @@ Each reel maintains 5 symbol tiles inside a `RectMask2D` matching the exact pixe
 
 ## Building from Unity Editor
 
-1. Open the project folder in **Unity Hub** using **Unity 2022.3 LTS** (or newer) with the **WebGL Build Support** module installed.
+1. Open the project folder in **Unity Hub** using **Unity 6 (`6000.7.0f1`)** (or Unity 2022.3 LTS+) with the **WebGL Build Support** module installed.
 2. Open `Assets/Scenes/MainScene.unity` and press **Play** to test in the Editor.
    - *(Optional)* Run **`Tools → Slot Machine → Rebuild Scene & Prefabs`** to regenerate scene objects if needed.
 3. To export the WebGL build:

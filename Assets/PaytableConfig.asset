@@ -49,4 +49,4 @@ MonoBehaviour:
     isWild: 1
     accentColor: {r: 1, g: 0.92, b: 0.3, a: 1}
   startingCredits: 1000
-  betTiers: 0a000000190000003200000064000000
+  betTiers: 0a000000190000003200000064000000i

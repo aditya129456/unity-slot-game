@@ -35,8 +35,8 @@ namespace SlotGame.Editor
             EnsureDirectories();
             PaytableConfigAsset paytable = CreateOrUpdatePaytableAsset();
             AnimatorController leverAnim = CreateOrUpdateLeverAnimator();
-            ReelSymbolView tilePrefab = CreateOrUpdateTilePrefab();
-            SlotReel reelPrefab = CreateOrUpdateReelPrefab(tilePrefab);
+            GameObject tilePrefab = CreateOrUpdateTilePrefab();
+            GameObject reelPrefab = CreateOrUpdateReelPrefab(tilePrefab);
             BuildMainScene(paytable, leverAnim, reelPrefab);
 
             AssetDatabase.SaveAssets();
@@ -168,7 +168,7 @@ namespace SlotGame.Editor
             return controller;
         }
 
-        private static ReelSymbolView CreateOrUpdateTilePrefab()
+        private static GameObject CreateOrUpdateTilePrefab()
         {
             GameObject root = new GameObject("ReelSymbolTile", typeof(RectTransform));
             RectTransform rt = root.GetComponent<RectTransform>();
@@ -202,12 +202,12 @@ namespace SlotGame.Editor
             so.FindProperty("glowBackdrop").objectReferenceValue = glowImg;
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, TilePrefabPath);
+            PrefabUtility.SaveAsPrefabAsset(root, TilePrefabPath);
             UnityEngine.Object.DestroyImmediate(root);
-            return saved.GetComponent<ReelSymbolView>();
+            return AssetDatabase.LoadAssetAtPath<GameObject>(TilePrefabPath);
         }
 
-        private static SlotReel CreateOrUpdateReelPrefab(ReelSymbolView tilePrefab)
+        private static GameObject CreateOrUpdateReelPrefab(GameObject tilePrefab)
         {
             GameObject root = new GameObject("SlotReel", typeof(RectTransform), typeof(RectMask2D));
             RectTransform rt = root.GetComponent<RectTransform>();
@@ -216,8 +216,9 @@ namespace SlotGame.Editor
             List<ReelSymbolView> tiles = new List<ReelSymbolView>(5);
             for (int i = 0; i < 5; i++)
             {
-                ReelSymbolView tile = (ReelSymbolView)PrefabUtility.InstantiatePrefab(tilePrefab, root.transform);
-                tile.name = "Tile_" + i;
+                GameObject tileGo = (GameObject)PrefabUtility.InstantiatePrefab(tilePrefab, root.transform);
+                tileGo.name = "Tile_" + i;
+                ReelSymbolView tile = tileGo.GetComponent<ReelSymbolView>();
                 tile.RectTransform.anchoredPosition = new Vector2(0f, (i - 2) * 104f);
                 tiles.Add(tile);
             }
@@ -233,12 +234,12 @@ namespace SlotGame.Editor
             }
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, ReelPrefabPath);
+            PrefabUtility.SaveAsPrefabAsset(root, ReelPrefabPath);
             UnityEngine.Object.DestroyImmediate(root);
-            return saved.GetComponent<SlotReel>();
+            return AssetDatabase.LoadAssetAtPath<GameObject>(ReelPrefabPath);
         }
 
-        private static void BuildMainScene(PaytableConfigAsset paytable, AnimatorController leverAnim, SlotReel reelPrefab)
+        private static void BuildMainScene(PaytableConfigAsset paytable, AnimatorController leverAnim, GameObject reelPrefab)
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Font font = FontUtility.GetDefaultFont();
@@ -295,8 +296,9 @@ namespace SlotGame.Editor
             SlotReel[] sceneReels = new SlotReel[3];
             for (int i = 0; i < 3; i++)
             {
-                SlotReel r = (SlotReel)PrefabUtility.InstantiatePrefab(reelPrefab, reelsContainer.transform);
-                r.name = "Reel_" + i;
+                GameObject rGo = (GameObject)PrefabUtility.InstantiatePrefab(reelPrefab, reelsContainer.transform);
+                rGo.name = "Reel_" + i;
+                SlotReel r = rGo.GetComponent<SlotReel>();
                 RectTransform rrt = r.GetComponent<RectTransform>();
                 rrt.anchoredPosition = new Vector2(reelX[i], -38.5f);
                 rrt.sizeDelta = new Vector2(108f, 210f);
@@ -394,6 +396,14 @@ namespace SlotGame.Editor
             SlotMachineController controller = machineGo.GetComponent<SlotMachineController>();
             controller.ConfigureReferences(paytable, reelManager, leverCtrl, hudView, paytableModal, confirmModal, winEffects);
 
+            EditorUtility.SetDirty(reelManager);
+            EditorUtility.SetDirty(leverCtrl);
+            EditorUtility.SetDirty(winEffects);
+            EditorUtility.SetDirty(hudView);
+            EditorUtility.SetDirty(paytableModal);
+            EditorUtility.SetDirty(confirmModal);
+            EditorUtility.SetDirty(controller);
+            EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, MainScenePath);
 
             var buildScenes = new List<EditorBuildSettingsScene>

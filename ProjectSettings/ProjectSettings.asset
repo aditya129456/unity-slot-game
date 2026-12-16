@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 26
+  productGUID: 7c2e8a4b1f904d3ab65e1c2a9d4f8012
+  AndroidProfiler: 0
+  AndroidFilterTouchesWhenMultimedia: 0
+  AndroidEnableSustainedPerformanceMode: 0
+  defaultScreenOrientation: 3
+  AndroidSplashScreenScale: 0
+  androidSplashScreen: {fileID: 0}
+  AndroidKeystoreName: 
+  AndroidKeyaliasName: 
+  AndroidEnableBanner: 1
+  AndroidUseLowAccuracyLocation: 0
+  AndroidUseCustomKeystore: 0
+  m_BuildTargetIcons: []
+  m_BuildTargetPlatformIcons: []
+  m_BuildTargetBatching: []
+  m_BuildTargetGraphicsJobs: []
+  m_BuildTargetGraphicsJobMode: []
+  m_BuildTargetGraphicsAPIs: []
+  m_BuildTargetVRSettings: []
+  cloudProjectId: 
+  framebufferDepthBits: 24
+  companyName: SlotStudio
+  productName: Lucky Jackpot Slots
+  defaultCursor: {fileID: 0}
+  cursorHotspot: {x: 0, y: 0}
+  m_SplashScreenBackgroundColor: {r: 0.08, g: 0.05, b: 0.16, a: 1}
+  m_ShowUnitySplashScreen: 1
+  defaultIsNativeResolution: 0
+  macRetinaSupport: 1
+  runInBackground: 1
+  muteOtherAudioSources: 0
+  usePlayerLog: 1
+  useHDRDisplay: 0
+  D3D11FullscreenMode: 1
+  D3D9FullscreenMode: 1
+  defaultScreenWidth: 1280
+  defaultScreenHeight: 720
+  defaultWebScreenWidth: 1280
+  defaultWebScreenHeight: 720
+  resizableWindow: 1
+  fullscreenMode: 3
+  allowFullscreenSwitch: 1
+  useMacAppStoreValidation: 0
+  macAppStoreCategory: public.app-category.games
+  gpuSkinning: 0
+  webglMemorySize: 32
+  webglExceptionSupport: 1
+  webglDataCaching: 1
+  webglCompressionFormat: 1
+  webglNameFilesAsHashes: 1
+  webglThreadsSupport: 0
+  webglDecompressionFallback: 1
+  webglTemplate: APPLICATION:Default
+  colorSpace: 0
+  mobileMTRendering: 0
+  bundleVersion: 1.0.0
+  enableMetalAPIValidation: 1
+  stripEngineCode: 1
+  useLegacyMonoBehavior: 0

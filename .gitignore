@@ -1,0 +1,45 @@
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Note: Build/WebGL IS intentionally tracked for submission!
+# Only ignore intermediate/OS files
+.vs/
+.vscode/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Crashlytics / Unity Collab
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+
+# OS & temporary workspace files
+.DS_Store
+Thumbs.db
+_raw_assets/
+Slot Machine.zip
+_tests_bin/

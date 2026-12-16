@@ -10,11 +10,20 @@ namespace SlotGame.Core
     public sealed class CryptoRandomProvider : IRandomProvider, IDisposable
     {
         private readonly RandomNumberGenerator _rng;
+        private readonly Random _fallbackRandom;
         private bool _disposed;
 
         public CryptoRandomProvider()
         {
-            _rng = RandomNumberGenerator.Create();
+            try
+            {
+                _rng = RandomNumberGenerator.Create();
+            }
+            catch
+            {
+                _rng = null;
+                _fallbackRandom = new Random(Environment.TickCount ^ Guid.NewGuid().GetHashCode());
+            }
         }
 
         /// <summary>
@@ -32,6 +41,11 @@ namespace SlotGame.Core
                 throw new ArgumentOutOfRangeException(
                     "maxExclusive",
                     "maxExclusive must be greater than minInclusive.");
+            }
+
+            if (_rng == null)
+            {
+                return _fallbackRandom.Next(minInclusive, maxExclusive);
             }
 
             uint range = (uint)((long)maxExclusive - minInclusive);
@@ -59,7 +73,10 @@ namespace SlotGame.Core
         {
             if (!_disposed)
             {
-                _rng.Dispose();
+                if (_rng != null)
+                {
+                    _rng.Dispose();
+                }
                 _disposed = true;
             }
         }

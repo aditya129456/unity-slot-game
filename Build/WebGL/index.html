@@ -115,8 +115,8 @@
 
       } else {
         // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "1280px";
-        fullscreenContainer.style.height = "720px";
+        fullscreenContainer.style.width = "min(1280px, 96vw)";
+        fullscreenContainer.style.height = "min(720px, calc(96vw * 9 / 16), 88vh)";
       }
 
 
@@ -134,6 +134,7 @@
             loadingContainer.style.display = "none";
           }
         }).then((unityInstance) => {
+                loadingContainer.style.display = "none";
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };

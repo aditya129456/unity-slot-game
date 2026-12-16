@@ -69,12 +69,29 @@ namespace SlotGame.Editor
             var report = BuildPipeline.BuildPlayer(options);
             if (report.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded)
             {
+                PatchWebGLIndexHtml(Path.Combine(WebGLOutputDir, "index.html"));
                 Debug.Log("[SlotSceneBuilder] WebGL build succeeded at: " + Path.GetFullPath(WebGLOutputDir));
             }
             else
             {
                 Debug.LogError("[SlotSceneBuilder] WebGL build failed: " + report.summary.result);
             }
+        }
+
+        private static void PatchWebGLIndexHtml(string indexPath)
+        {
+            if (!File.Exists(indexPath)) return;
+            string html = File.ReadAllText(indexPath);
+            html = html.Replace(
+                "fullscreenContainer.style.width = \"1280px\";\n        fullscreenContainer.style.height = \"720px\";",
+                "fullscreenContainer.style.width = \"min(1280px, 96vw)\";\n        fullscreenContainer.style.height = \"min(720px, calc(96vw * 9 / 16), 88vh)\";");
+            html = html.Replace(
+                "fullscreenContainer.style.width = \"1280px\";\r\n        fullscreenContainer.style.height = \"720px\";",
+                "fullscreenContainer.style.width = \"min(1280px, 96vw)\";\r\n        fullscreenContainer.style.height = \"min(720px, calc(96vw * 9 / 16), 88vh)\";");
+            html = html.Replace(
+                "}).then((unityInstance) => {",
+                "}).then((unityInstance) => {\n                loadingContainer.style.display = \"none\";");
+            File.WriteAllText(indexPath, html);
         }
 
         /// <summary>
@@ -280,6 +297,7 @@ namespace SlotGame.Editor
 
             // Background
             Image bgImg = CreateImage("Background", canvasGo.transform, Vector2.zero, new Vector2(1280f, 720f), LoadSprite("Assets/UI/Backgrounds/bg_gradient.png"));
+            bgImg.raycastTarget = false;
             StretchFull(bgImg.rectTransform);
 
             // Cabinet Root (scaled 0.84 so 816x624 native pixels fit 1280x720 cleanly)
@@ -287,7 +305,8 @@ namespace SlotGame.Editor
             cabinetRoot.transform.localScale = new Vector3(0.84f, 0.84f, 1f);
 
             // Reel Backdrops (slot-machine5)
-            CreateImage("ReelWindowsBackdrop", cabinetRoot.transform, Vector2.zero, new Vector2(816f, 624f), LoadSprite("Assets/UI/Cabinet/slot-machine5.png"));
+            Image reelBackImg = CreateImage("ReelWindowsBackdrop", cabinetRoot.transform, Vector2.zero, new Vector2(816f, 624f), LoadSprite("Assets/UI/Cabinet/slot-machine5.png"));
+            reelBackImg.raycastTarget = false;
 
             // 3 Masked Reels at exact pixel centers of slot-machine4/5
             GameObject reelsContainer = CreateUINode("ReelsContainer", cabinetRoot.transform, Vector2.zero, new Vector2(816f, 624f));
@@ -315,11 +334,16 @@ namespace SlotGame.Editor
             Image cabinetMask = CreateImage("CabinetForeground", cabinetRoot.transform, Vector2.zero, new Vector2(816f, 624f), LoadSprite("Assets/UI/Cabinet/slot-machine4.png"));
             cabinetMask.raycastTarget = false;
 
-            // Lever (slot-machine2 UP / slot-machine3 DOWN)
+            // Lever (slot-machine2 UP / slot-machine3 DOWN) + dedicated right-side clickable hitbox
             Image leverImg = CreateImage("LeverHandle", cabinetRoot.transform, Vector2.zero, new Vector2(816f, 624f), LoadSprite("Assets/UI/Cabinet/slot-machine2.png"));
+            leverImg.raycastTarget = false;
             Animator leverAnimator = leverImg.gameObject.AddComponent<Animator>();
             leverAnimator.runtimeAnimatorController = leverAnim;
-            LeverController leverCtrl = leverImg.gameObject.AddComponent<LeverController>();
+
+            Image leverHitbox = CreateImage("LeverHitbox", cabinetRoot.transform, new Vector2(310f, -110f), new Vector2(120f, 360f), null);
+            leverHitbox.color = new Color(1f, 1f, 1f, 0f);
+            leverHitbox.raycastTarget = true;
+            LeverController leverCtrl = leverHitbox.gameObject.AddComponent<LeverController>();
             leverCtrl.Configure(leverImg, LoadSprite("Assets/UI/Cabinet/slot-machine2.png"), LoadSprite("Assets/UI/Cabinet/slot-machine3.png"), leverAnimator);
 
             // Status Ticker on lower cabinet apron

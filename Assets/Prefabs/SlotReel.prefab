@@ -33,7 +33,7 @@ RectTransform:
   m_Children:
   - {fileID: 8700868164912207651}
   - {fileID: 3723162548179011034}
-  - {fileID: 8107648830214687787}
+  - {fileID: 8107648830236459051}
   - {fileID: 559907111095288957}
   - {fileID: 2451142501446104618}
   m_Father: {fileID: 0}
@@ -76,7 +76,7 @@ MonoBehaviour:
   symbolTiles:
   - {fileID: 8700868164908542051}
   - {fileID: 3723162548171160218}
-  - {fileID: 8107648830214687788}
+  - {fileID: 8107648830207639403}
   - {fileID: 559907111127284541}
   - {fileID: 2451142501461297514}
 --- !u!1001 &559907111117064316
@@ -515,12 +515,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7970f7016fdb17275acb6730354522c5, type: 3}
---- !u!224 &8107648830214687787 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 22400001, guid: 7970f7016fdb17275acb6730354522c5, type: 3}
-  m_PrefabInstance: {fileID: 8107648830214687786}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8107648830214687788 stripped
+--- !u!114 &8107648830207639403 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 11400001, guid: 7970f7016fdb17275acb6730354522c5, type: 3}
   m_PrefabInstance: {fileID: 8107648830214687786}
@@ -531,6 +526,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e6caefae5d8789a25b495b5df8b353c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotGame.Reels.ReelSymbolView
+--- !u!224 &8107648830236459051 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 22400001, guid: 7970f7016fdb17275acb6730354522c5, type: 3}
+  m_PrefabInstance: {fileID: 8107648830214687786}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8700868164898855714
 PrefabInstance:
   m_ObjectHideFlags: 0

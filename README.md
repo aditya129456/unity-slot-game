@@ -6,7 +6,7 @@ A classic 3-reel arcade slot machine game built in **Unity** with cryptographica
 
 ## Game Overview
 
-**Lucky Jackpot Slots** pairs a pixel-art 3-reel slot cabinet with a responsive casino HUD, animated lever pull, and balanced payout math (~97.16% base RTP verified across 100,000 simulated spins).
+**Lucky Jackpot Slots** pairs a pixel-art 3-reel slot cabinet with a responsive casino HUD, animated lever pull, and balanced payout math (**97.87% theoretical base RTP**, **35.36% hit rate**).
 
 ### Core Winning Rules & Paytable
 Player wins when **all 3 center-row symbols match** (or match via **Wild Star** substitution):
